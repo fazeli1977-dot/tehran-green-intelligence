@@ -135,25 +135,14 @@ methods that are not included in this version.
 - Quality masks: [USGS Collection 2 quality assessment
   bands](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands).
 
-USGS credentials belong in the Git-ignored local file
-`.streamlit/secrets.toml`, under the `[usgs]` section. Use
-`.streamlit/secrets.toml.example` as a template. Do not commit the local
-secrets file. The application does not intentionally save credentials or
-source satellite rasters.
+USGS credentials must be configured securely by the application operator.
+Never commit or share an M2M token. The application does not intentionally
+save credentials or source satellite rasters.
 
-## Run locally
+## Source code and deployment
 
-Requirements: Python 3.12 or newer, pip, and PowerShell 5.1 or newer.
-
-```powershell
-Set-Location "$HOME\Desktop\tehran-green-intelligence"
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-The local application is available at `http://localhost:8501` on the computer
-running Streamlit. A public deployment needs a hosting provider, securely
+This repository is a public, documentation-only overview. The application
+source code is maintained separately in a private repository and is not
+included here. A public deployment would require a hosting provider, securely
 configured USGS credentials if automatic downloads are required, persistent
 storage for analysis history, and an appropriate access-control policy.
